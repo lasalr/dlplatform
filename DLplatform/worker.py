@@ -22,7 +22,11 @@ class Worker(baseClass):
     def __init__(self, identifier : str):
         '''
 
-        Initialize a worker.
+        Initialize a worker with a given identifier. This identifier is used in communication. 
+        The identifier can be changed during runtime using the :func:Worker.setIdentifier function,
+        however, be cautious since this will change communication behavior.
+        The :class:learning.Learner, :class:communicating.Communicator, and :class:dataprovisioning.DataScheduler
+        are initialized as None and have to be set with the corresponding functions.
 
         Parameters
         ----------
@@ -32,6 +36,13 @@ class Worker(baseClass):
         --------
         ValueError
             in case that identifier is not a string
+            
+        >>> w = Worker('myWorker')
+        >>> w.getIdentifier()
+        myWorker
+        >>> w.setIdentifier('anotherWorker')
+        >>> w.getIdentifier()
+        anotherWorker
         '''
 
         super().__init__(name = "worker_" + str(identifier))
@@ -91,7 +102,7 @@ class Worker(baseClass):
 
         Parameters
         ----------
-        learner
+        learner : :class:learning.Learner
 
         Returns
         -------
@@ -115,7 +126,7 @@ class Worker(baseClass):
 
         Returns
         -------
-        Learner
+        :class:learning.Learner
 
         '''
 
@@ -128,7 +139,7 @@ class Worker(baseClass):
 
         Parameters
         ----------
-        comm
+        comm : :class:communicating.Communicator
 
         Returns
         -------
@@ -166,7 +177,7 @@ class Worker(baseClass):
 
         Parameters
         ----------
-        datascheduler
+        :class:dataprovisioning.Datascheduler
 
         Exception
         -------

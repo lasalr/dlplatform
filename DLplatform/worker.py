@@ -11,7 +11,12 @@ import sys
 
 class Worker(baseClass):
     '''
-
+    A distributed learning environment consists of a coordinator (or several), and multiple workers.
+    Each worker represents a node/device, however, multiple workers can be executed on the same 
+    physical device.
+    
+    The worker handles communication with the coordinator using :class:communicating.Communicator, 
+    obtaining data from :class:dataprovisioning.DataScheduler, and running a :class:learning.Learner. 
     '''
 
     def __init__(self, identifier : str):
